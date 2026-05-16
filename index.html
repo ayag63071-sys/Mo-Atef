@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>محمد عاطف الكردي | مصمم جرافيك</title>
+<!-- Font Awesome 6 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- Google Font: Cairo -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+    transition: background-color 0.3s ease, color 0.2s ease;
+    min-height: 100vh;
+}
+
+/* ========== LIGHT MODE (default) ========== */
+body.light {
+    --bg-gradient-start: #eef2fc;
+    --bg-gradient-end: #d9e4f0;
+    --glass-bg: rgba(255, 255, 255, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.7);
+    --text-primary: #142433;
+    --text-secondary: #2a404e;
+    --card-bg: rgba(255, 255, 255, 0.45);
+    --category-bg: rgba(255, 190, 100, 0.4);
+    --category-text: #2b3b44;
+    --hero-overlay: linear-gradient(135deg, rgba(20, 35, 45, 0.85), rgba(45, 60, 75, 0.8));
+    --hero-text: #fff6e8;
+    --tag-bg: rgba(255, 180, 71, 0.9);
+    --tag-text: #1e2f3a;
+    --btn-bg: rgba(255, 255, 255, 0.7);
+    --btn-text: #1d2f3c;
+    --btn-active: linear-gradient(115deg, #F6AE3D, #FF8C42);
+    --footer-bg: rgba(30, 45, 55, 0.5);
+    --footer-text: #faf3e0;
+    --shadow-sm: 0 8px 20px rgba(0,0,0,0.08);
+    --shadow-lg: 0 20px 35px -10px rgba(0,0,0,0.2);
+}
+
+/* ========== DARK MODE ========== */
+body.dark {
+    --bg-gradient-start: #0a121c;
+    --bg-gradient-end: #101d2b;
+    --glass-bg: rgba(15, 25, 35, 0.5);
+    --glass-border: rgba(200, 180, 130, 0.3);
+    --text-primary: #f0ede8;
+    --text-secondary: #cbd8e6;
+    --card-bg: rgba(25, 35, 45, 0.6);
+    --category-bg: rgba(210, 150, 70, 0.3);
+    --category-text: #ffdfb3;
+    --hero-overlay: linear-gradient(135deg, rgba(8, 18, 26, 0.92), rgba(18, 28, 38, 0.92));
+    --hero-text: #ffefcf;
+    --tag-bg: rgba(210, 140, 50, 0.9);
+    --tag-text: #faf3e0;
+    --btn-bg: rgba(35, 45, 55, 0.8);
+    --btn-text: #f0e6d8;
+    --btn-active: linear-gradient(115deg, #e69a2e, #c9781a);
+    --footer-bg: rgba(10, 18, 24, 0.8);
+    --footer-text: #cddcec;
+    --shadow-sm: 0 8px 20px rgba(0,0,0,0.4);
+    --shadow-lg: 0 20px 35px -8px rgba(0,0,0,0.6);
+}
+
+body {
+    background: radial-gradient(circle at 30% 10%, var(--bg-gradient-start), var(--bg-gradient-end));
+    color: var(--text-primary);
+    transition: background 0.4s, color 0.2s;
+    position: relative;
+}
+
+/* animated wavy gradient overlay */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(100deg, 
+        rgba(255,215,150,0.08) 0px, 
+        rgba(255,180,100,0.05) 1px,
+        transparent 2px,
+        transparent 12px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.container {
+    width: 92%;
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 30px 0 40px;
+}
+
+/* ========== SIMPLE HERO (Name + Photo + title only) ========== */
+.hero-minimal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 35px 20px 30px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px);
+    border-radius: 70px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s;
+}
+
+.hero-image-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid rgba(255, 190, 85, 0.8);
+    box-shadow: 0 20px 30px -8px rgba(0,0,0,0.25);
+    margin-bottom: 20px;
+    background: #fff2e0;
+}
+
+.hero-image-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-minimal h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #FFD97C, #FFB347);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.hero-minimal .title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    background: var(--glass-bg);
+    display: inline-block;
+    padding: 6px 24px;
+    border-radius: 60px;
+    backdrop-filter: blur(4px);
+    color: var(--text-primary);
+    border: 0.5px solid var(--glass-border);
+}
+
+/* Theme toggle button - glassy */
+.theme-toggle {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    z-index: 100;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    width: 48px;
+    height: 48px;
+    border-radius: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.6rem;
+    transition: 0.3s;
+    box-shadow: var(--shadow-sm);
+    color: var(--text-primary);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.05) rotate(5deg);
+    background: rgba(255,200,120,0.5);
+}
+
+/* categories glass */
+.categories {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 45px;
+    justify-content: center;
+}
+
+.cat-btn {
+    border: none;
+    padding: 12px 28px;
+    border-radius: 60px;
+    background: var(--btn-bg);
+    backdrop-filter: blur(10px);
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.25s;
+    color: var(--btn-text);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--glass-border);
+}
+
+.cat-btn:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 200, 120, 0.5);
+}
+
+.cat-btn.active {
+    background: var(--btn-active);
+    color: white;
+    box-shadow: 0 10px 20px -6px rgba(246,174,61,0.5);
+}
+
+/* gallery grid */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 30px;
+}
+
+/* Glass card - only title & category visible, no desc preview */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(14px);
+    border-radius: 38px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.35s cubic-bezier(0.2,0.9,0.4,1.1);
+    cursor: pointer;
+    border: 1px solid var(--glass-border);
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 32px 45px -12px rgba(0,0,0,0.4);
+    background: rgba(255,255,245,0.2);
+}
+
+.img-box {
+    height: 270px;
+    background: rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 24px;
+    transition: transform 0.3s;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.2));
+}
+
+.card:hover .img-box img {
+    transform: scale(1.02);
+}
+
+.card-content {
+    padding: 18px 22px 24px;
+}
+
+.card-content h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.category {
+    display: inline-block;
+    background: var(--category-bg);
+    backdrop-filter: blur(4px);
+    color: var(--category-text);
+    padding: 4px 18px;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    border: 0.5px solid var(--glass-border);
+}
+
+/* NO description in card (hidden) */
+.desc-hidden {
+    display: none;
+}
+
+/* ========== MODAL (premium lightbox with details) ========== */
+.modal-detail {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(20px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 25px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.modal-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(25px);
+    border-radius: 48px;
+    max-width: 550px;
+    width: 90%;
+    padding: 20px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 40px 70px rgba(0,0,0,0.5);
+    text-align: center;
+    direction: rtl;
+    cursor: default;
+    animation: modalPop 0.3s ease;
+}
+
+@keyframes modalPop {
+    from { transform: scale(0.92); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-card img {
+    width: 100%;
+    max-height: 55vh;
+    object-fit: contain;
+    border-radius: 28px;
+    margin-bottom: 20px;
+    background: rgba(0,0,0,0.2);
+}
+
+.modal-card h3 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+}
+
+.modal-card .modal-category {
+    display: inline-block;
+    background: var(--category-bg);
+    padding: 6px 20px;
+    border-radius: 60px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: var(--category-text);
+}
+
+.modal-card .modal-desc {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    padding: 0 12px;
+    margin-top: 8px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 30px;
+    left: 35px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    cursor: pointer;
+    transition: 0.2s;
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+}
+
+.modal-close:hover {
+    background: #ffb45e;
+    transform: rotate(90deg);
+}
+
+/* floating whatsapp */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 1500;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 28px rgba(37,211,102,0.5);
+    transition: 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,245,0.7);
+    animation: floatSoft 2s infinite ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    background: linear-gradient(145deg, #20b859, #075e54);
+}
+
+.whatsapp-float i {
+    font-size: 3rem;
+    color: white;
+}
+
+@keyframes floatSoft {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+}
+
+.whatsapp-tooltip {
+    position: absolute;
+    left: 75px;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    opacity: 0;
+    transition: 0.2s;
+    font-weight: 600;
+}
+
+.whatsapp-float:hover .whatsapp-tooltip {
+    opacity: 1;
+    transform: translateX(5px);
+}
+
+footer {
+    margin-top: 65px;
+    text-align: center;
+    background: var(--footer-bg);
+    backdrop-filter: blur(8px);
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10px 32px;
+    border-radius: 80px;
+    color: var(--footer-text);
+    font-weight: 600;
+    font-size: 0.8rem;
+    border: 0.5px solid var(--glass-border);
+}
+
+@media (max-width: 680px) {
+    .hero-minimal h1 { font-size: 2rem; }
+    .hero-image-circle { width: 120px; height: 120px; }
+    .theme-toggle { top: 16px; left: 16px; width: 42px; height: 42px; font-size: 1.3rem; }
+    .cat-btn { padding: 8px 18px; font-size: 0.8rem; }
+    .whatsapp-float { width: 54px; height: 54px; bottom: 20px; left: 20px; }
+    .whatsapp-float i { font-size: 2.5rem; }
+}
+</style>
+</head>
+<body class="light">
+<!-- theme toggle button glass -->
+<div class="theme-toggle" id="themeToggle">
+    <i class="fa-solid fa-moon"></i>
+</div>
+
+<div class="container">
+    <!-- simplified hero: only name + photo + graphic designer title -->
+    <div class="hero-minimal">
+        <div class="hero-image-circle">
+            <img src="https://i.postimg.cc/g0Rm8bXj/photo-2026-05-16-11-58-39.jpg" alt="محمد عاطف الكردي">
+        </div>
+        <h1>محمد عاطف الكردي</h1>
+        <div class="title">مصمم جرافيك</div>
+    </div>
+
+    <!-- categories filter -->
+    <div class="categories">
+        <button class="cat-btn active" data-cat="all">كل الأعمال</button>
+        <button class="cat-btn" data-cat="sports-posters">بوسترات رياضية</button>
+        <button class="cat-btn" data-cat="sportswear">ملابس رياضية</button>
+        <button class="cat-btn" data-cat="branding">براندنج وهوية</button>
+    </div>
+
+    <!-- gallery grid without description preview -->
+    <div class="gallery" id="gallery"></div>
+</div>
+
+<!-- Modal for details (soft & elegant) -->
+<div id="detailModal" class="modal-detail">
+    <div class="modal-close" id="modalCloseBtn"><i class="fa-solid fa-xmark"></i></div>
+    <div class="modal-card" id="modalContent">
+        <img id="modalImg" src="" alt="work detail">
+        <h3 id="modalTitle"></h3>
+        <div id="modalCategory" class="modal-category"></div>
+        <div id="modalDesc" class="modal-desc"></div>
+    </div>
+</div>
+
+<!-- whatsapp floating -->
+<a href="https://wa.me/201228407695?text=السلام%20عليكم%20،%20أنا%20مهتم%20بأعمالك%20وأود%20الاستفسار%20عن%20تصميم" 
+   class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-whatsapp"></i>
+    <span class="whatsapp-tooltip">تواصل واتساب</span>
+</a>
+
+<footer>© محمد عاطف الكردي — مصمم جرافيك محترف</footer>
+
+<script>
+// ===================== DATA (works) =====================
+// تم حذف آخر صورة من قسم بوسترات رياضية (العمل الذي كان بعنوان "Creative Sports Design")
+const worksData = [
+    { id:1, title:"بوستر سينمائي", category:"creative", img:"https://i.postimg.cc/k5jDYmMb/1.jpg", desc:"بوستر إبداعي بأسلوب سينمائي احترافي، أضواء وأبعاد درامية." },
+    { id:2, title:"Lavender Brand", category:"branding", img:"https://i.postimg.cc/KY94p2cD/photo-2026-05-16-11-11-38.jpg", desc:"هوية بصرية ناعمة لعلامة لافندر بتفاصيل عصرية وأناقة عالية." },
+    { id:4, title:"فتافيت السكر", category:"branding", img:"https://i.postimg.cc/Zqf0sSY8/photo-2026-05-16-11-11-38-(3).jpg", desc:"تصميم تغليف احترافي بألوان حلوة وجذابة تناسب المنتج." },
+    { id:5, title:"Creative Identity", category:"branding", img:"https://i.postimg.cc/Zqf0sSYP/photo-2026-05-16-11-11-38-(4).jpg", desc:"هوية بصرية متكاملة تعكس الابتكار والتميز." },
+    { id:6, title:"Zamalek VS Usma", category:"sports-posters", img:"https://i.postimg.cc/JhTtYL7p/photo-2026-05-16-11-11-40.jpg", desc:"بوستر رياضي للقمة، طاقة وحماس وتصميم سينمائي." },
+    { id:7, title:"African Cup", category:"sports-posters", img:"https://i.postimg.cc/bv6dVhYR/photo-2026-05-16-11-11-40-(2).jpg", desc:"تصميم بطولة أفريقيا بلمسات قارية وإضاءة درامية." },
+    { id:8, title:"Officially Poster", category:"creative", img:"https://i.postimg.cc/Y9h0JsjJ/photo-2026-05-16-11-11-41.jpg", desc:"بوستر شخصي جريء بأسلوب حديث ومُبهر." },
+    { id:9, title:"Black Hoodie", category:"sportswear", img:"https://i.postimg.cc/rmKsvPK0/photo-2026-05-16-11-11-43.jpg", desc:"هودي رياضي أنيق باللون الأسود مع تفاصيل عصرية." },
+    { id:10, title:"ZSC Performance", category:"sportswear", img:"https://i.postimg.cc/nzCr6PCQ/photo-2026-05-16-11-11-45.jpg", desc:"هوية رياضية مستوحاة من القوة والروح الرياضية." },
+    { id:11, title:"Nile Jersey", category:"sportswear", img:"https://i.postimg.cc/xCh8Y3zP/photo-2026-05-16-11-11-47.jpg", desc:"تيشيرت رياضي بتصميم ديناميكي مستوحى من النيل." },
+    { id:12, title:"Identity Analysis", category:"sportswear", img:"https://i.postimg.cc/63gqwfvb/photo-2026-05-16-11-11-48.jpg", desc:"تحليل بصري متكامل للهوية الرياضية." },
+    { id:13, title:"Red Black Hoodie", category:"sportswear", img:"https://i.postimg.cc/NMSFYkHk/photo-2026-05-16-11-11-51.jpg", desc:"تصميم رياضي بألوان جريئة وجذابة." },
+    { id:14, title:"White Hoodie", category:"sportswear", img:"https://i.postimg.cc/4ycd3H6b/photo-2026-05-16-11-11-57.jpg", desc:"هودي أبيض مينيمالي بأناقة عصرية." },
+    { id:15, title:"Modern Jersey", category:"sportswear", img:"https://i.postimg.cc/Y2LjRZ5Y/photo-2026-05-16-11-12-02.jpg", desc:"تيشيرت رياضي بطابع مستقبلي وفريد." }
+    // تم إزالة العنصر: { id:16, title:"Creative Sports Design", category:"sports-posters", img:"https://i.postimg.cc/xjNq5hwc/photo-2026-05-16-11-12-06.jpg", desc:"بوستر رياضي إبداعي مليء بالحركة والإثارة." }
+];
+
+function getCategoryName(cat) {
+    switch(cat){
+        case "sports-posters": return "🏆 بوسترات رياضية";
+        case "sportswear": return "👕 ملابس رياضية";
+        case "branding": return "🌟 براندنج وهوية";
+        default: return "🎯 تصميم";
+    }
+}
+
+const galleryDiv = document.getElementById("gallery");
+const modal = document.getElementById("detailModal");
+const modalImg = document.getElementById("modalImg");
+const modalTitle = document.getElementById("modalTitle");
+const modalCategorySpan = document.getElementById("modalCategory");
+const modalDescSpan = document.getElementById("modalDesc");
+
+function renderGallery(filter = "all") {
+    galleryDiv.innerHTML = "";
+    let filtered = filter === "all" ? worksData : worksData.filter(w => w.category === filter);
+    filtered.forEach(work => {
+        const card = document.createElement("div");
+        card.className = "card";
+        // only title + category visible, no description in card
+        card.innerHTML = `
+            <div class="img-box">
+                <img src="${work.img}" alt="${work.title}" loading="lazy">
+            </div>
+            <div class="card-content">
+                <h3>${work.title}</h3>
+                <div class="category">${getCategoryName(work.category)}</div>
+            </div>
+        `;
+        card.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openModalDetails(work);
+        });
+        galleryDiv.appendChild(card);
+    });
+}
+
+function openModalDetails(work) {
+    modalImg.src = work.img;
+    modalTitle.innerText = work.title;
+    modalCategorySpan.innerText = getCategoryName(work.category);
+    modalDescSpan.innerText = work.desc;
+    modal.style.display = "flex";
+}
+
+function closeModal() {
+    modal.style.display = "none";
+}
+
+// event listeners modal
+document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+});
+
+// filter logic
+const btns = document.querySelectorAll(".cat-btn");
+btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+        btns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderGallery(btn.dataset.cat);
+    });
+});
+
+// initial render
+renderGallery();
+
+// ========== DARK / LIGHT MODE with glass harmony ==========
+const themeToggle = document.getElementById("themeToggle");
+const body = document.body;
+const sunMoonIcon = themeToggle.querySelector("i");
+
+function setTheme(theme) {
+    if (theme === "dark") {
+        body.classList.add("dark");
+        body.classList.remove("light");
+        sunMoonIcon.className = "fa-regular fa-sun";
+        localStorage.setItem("pref-theme", "dark");
+    } else {
+        body.classList.add("light");
+        body.classList.remove("dark");
+        sunMoonIcon.className = "fa-solid fa-moon";
+        localStorage.setItem("pref-theme", "light");
+    }
+}
+
+// Load saved preference
+const savedTheme = localStorage.getItem("pref-theme");
+if (savedTheme === "dark") {
+    setTheme("dark");
+} else {
+    setTheme("light");
+}
+
+themeToggle.addEventListener("click", () => {
+    if (body.classList.contains("light")) {
+        setTheme("dark");
+    } else {
+        setTheme("light");
+    }
+});
+
+// optional: apply smooth scrolling and fix modal background adaptation
+window.addEventListener("load", () => {
+    document.body.style.visibility = "visible";
+});
+</script>
+</body>
+</html> 
